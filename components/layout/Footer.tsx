@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/analytics/CookieNotice";
 import { ordersEnabled } from "@/lib/orders";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,10 +77,11 @@ export const Footer = () => (
       </div>
     </div>
     <div className="border-t border-teal-light/30">
-      <p className="wrap flex flex-col gap-1 py-5 pb-24 text-sm text-cream/85 sm:flex-row sm:justify-between lg:pb-5">
+      <div className="wrap flex flex-col gap-1 py-5 pb-24 text-sm text-cream/85 sm:flex-row sm:justify-between lg:pb-5">
         <span>© 2026 {site.name}. All rights reserved.</span>
         {!ordersEnabled && <span>Demo storefront: products, prices and orders are samples.</span>}
-      </p>
+        <CookieSettings />
+      </div>
     </div>
   </footer>
 );

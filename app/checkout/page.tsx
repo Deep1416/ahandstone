@@ -1,3 +1,4 @@
+import { TrackCheckout } from "@/components/analytics/Track";
 import { DemoCheckout } from "@/components/checkout/DemoCheckout";
 import { QrCheckout } from "@/components/checkout/QrCheckout";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -11,6 +12,7 @@ export default function CheckoutPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Cart", path: "/cart" }, { name: "Checkout", path: "/checkout" }]} />
+      <TrackCheckout />
       <PageHeader title="Checkout" />
       <div className="wrap pb-20">{ordersEnabled ? <QrCheckout /> : <DemoCheckout />}</div>
     </>

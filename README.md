@@ -49,6 +49,10 @@ Rerun step 2 and publish the rules again if `OWNER_EMAIL` or `ORDER_SECRET` chan
 
 `netlify.toml` holds the build settings. Add every variable from `.env.local` in Netlify, plus `NEXT_PUBLIC_SITE_URL`. `HIDE_FROM_SEARCH=true` keeps the site out of Google while products are samples: delete it at launch. Add the live address to Firebase's authorized domains. Redeploy after changing any variable.
 
+## Analytics
+
+Set `NEXT_PUBLIC_GA_ID` on the host and redeploy. Visitors are then asked first, and Google Analytics loads only if they accept. `lib/analytics.ts` sends `view_item`, `add_to_cart`, `begin_checkout` and `purchase`. A `purchase` means an order was placed, before its payment is checked. Never pass customer details to `track`.
+
 ## Before launch
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the real domain at build time. Canonicals, the sitemap and structured data use it. Without it they fall back to the Vercel production URL, then localhost.

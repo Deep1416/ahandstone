@@ -7,6 +7,7 @@ import { useCart } from "@/context/cart-store";
 import { useCatalog } from "@/context/CatalogProvider";
 import { useCartDetails } from "@/hooks/useCartDetails";
 import { useHydrated } from "@/hooks/useHydrated";
+import { track } from "@/lib/analytics";
 import { detailRules, type OrderDetails, type Quote } from "@/lib/orders";
 import { validateForm, type Errors } from "@/lib/validation";
 import { CheckoutFields } from "./CheckoutFields";
@@ -108,6 +109,8 @@ function Checkout() {
     if (!draft) return "";
     const result = await post({ details: draft.details, quote: draft.token, utr });
     if (!result.ok) return String(result.data.message);
+    // Counted when the order is placed. The payment itself is checked by hand afterwards.
+    if (draft.quote) track("purchase", draft.quote.items, { transaction_id: draft.quote.number, value: draft.quote.total, shipping: draft.quote.shipping });
     setDone({ number: result.data.number, emailed: result.data.emailed, email: draft.details.email });
     update(null);
     clear();

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { useCart } from "@/context/cart-store";
+import { track } from "@/lib/analytics";
 import { useAddToCart } from "@/hooks/useAddToCart";
 import type { ProductCardData } from "@/types";
 import { cx, formatPrice } from "@/lib/utils";
@@ -29,7 +30,8 @@ export function PurchasePanel({ product }: { product: ProductCardData }) {
   }, []);
 
   const buyNow = () => {
-    addLine(product.slug, quantity, product.stock);
+    const added = addLine(product.slug, quantity, product.stock);
+    if (added) track("add_to_cart", [{ ...product, quantity: added }]);
     router.push("/checkout");
   };
 

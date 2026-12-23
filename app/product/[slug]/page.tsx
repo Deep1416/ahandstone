@@ -8,6 +8,7 @@ import { Price } from "@/components/products/Price";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { PurchasePanel } from "@/components/products/PurchasePanel";
+import { TrackProduct } from "@/components/analytics/Track";
 import { RecentlyViewed } from "@/components/products/RecentlyViewed";
 import { Reviews } from "@/components/products/Reviews";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -87,6 +88,7 @@ export default async function ProductPage({ params }: Props) {
         <p className="mt-8">Or browse all <Link href={`/shop/${category.slug}`} className="link">{category.heading.toLowerCase()}</Link>.</p>
       </section>
       <RecentlyViewed current={product.slug} />
+      <TrackProduct slug={product.slug} name={product.name} price={product.price} category={product.category} />
       <JsonLd data={productSchema(product, category.name)} />
     </>
   );

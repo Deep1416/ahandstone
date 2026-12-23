@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Mukta, Sacramento } from "next/font/google";
 import type { ReactNode } from "react";
+import { CookieNotice } from "@/components/analytics/CookieNotice";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
           <CartDrawer />
           <Toaster />
+          <CookieNotice />
         </Providers>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </body>
