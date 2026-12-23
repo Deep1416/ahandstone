@@ -49,7 +49,7 @@ export function ProductFilters({ filters, onChange, products, hideCategories }: 
       {!hideCategories && (
         <Group
           title="Category"
-          options={categories.map((c) => ({ value: c.slug, label: c.name, count: products.filter((p) => p.category === c.slug).length }))}
+          options={categories.map((c) => ({ value: c.slug, label: c.name, count: products.filter((p) => p.category === c.slug).length })).filter((o) => o.count)}
           selected={filters.categories}
           onToggle={(v) => onChange({ categories: toggle(filters.categories, v) })}
         />

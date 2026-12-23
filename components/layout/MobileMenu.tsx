@@ -9,6 +9,9 @@ import { useDialog } from "@/hooks/useDialog";
 import { cx } from "@/lib/utils";
 import { isActive } from "./NavLinks";
 
+/** Categories with their own row in the menu are not repeated under Shop. */
+const shopLinks = [{ name: "All jewellery", href: "/shop" }, ...categories.filter((c) => !mainNav.some((item) => item.href === c.href))];
+
 const row = "flex min-h-14 w-full items-center justify-between border-b border-line font-serif text-2xl font-semibold text-ink";
 
 export function MobileMenu() {
@@ -39,7 +42,7 @@ export function MobileMenu() {
                         <ChevronDown className={cx("size-5 transition-transform", shopOpen && "rotate-180")} />
                       </button>
                       <ul id="mobile-shop" hidden={!shopOpen} className="border-b border-line py-2">
-                        {[{ name: "All jewellery", href: "/shop" }, ...categories].map((c) => (
+                        {shopLinks.map((c) => (
                           <li key={c.href}>
                             <Link href={c.href} onClick={close} aria-current={pathname === c.href ? "page" : undefined} className="flex min-h-11 items-center pl-4 text-lg aria-[current]:font-semibold aria-[current]:text-teal">
                               {c.name}

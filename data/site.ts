@@ -43,6 +43,7 @@ export const returns = { windowDays: 7 } as const;
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
+  { label: "Chains", href: "/shop/chains" },
   { label: "About", href: "/about" },
   { label: "Journal", href: "/journal" },
   { label: "Contact", href: "/contact" },

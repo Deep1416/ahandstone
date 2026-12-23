@@ -1,4 +1,4 @@
-export type CategorySlug = "bracelets" | "pendants" | "earrings" | "rings" | "rakhis";
+export type CategorySlug = "bracelets" | "pendants" | "chains" | "earrings" | "rings" | "rakhis";
 export type Material = "Brass" | "Copper" | "Silver" | "Cotton thread";
 
 export interface ProductImage {

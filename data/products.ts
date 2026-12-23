@@ -505,4 +505,4 @@ export const products: Product[] = [
   }),
 ];
 
-export const categoryOrder: CategorySlug[] = ["bracelets", "pendants", "earrings", "rings", "rakhis"];
+export const categoryOrder: CategorySlug[] = ["bracelets", "pendants", "chains", "earrings", "rings", "rakhis"];

@@ -5,6 +5,8 @@ import { ArticleCard } from "@/components/journal/ArticleCard";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ShopBrowser } from "@/components/shop/ShopBrowser";
+import { ButtonLink } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { categories } from "@/data/categories";
 import { getArticle, getCategory, getProductsByCategory, toCard } from "@/lib/catalog";
@@ -31,7 +33,15 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <Breadcrumbs items={[{ name: "Shop", path: "/shop" }, { name: category.name, path }]} />
       <PageHeader title={category.heading}><p>{category.intro}</p></PageHeader>
-      <ShopBrowser products={products.map(toCard)} hideCategories />
+      {products.length ? (
+        <ShopBrowser products={products.map(toCard)} hideCategories />
+      ) : (
+        <div className="wrap pb-16 sm:pb-24">
+          <EmptyState title={`${category.name} are coming soon`} text="There is nothing to buy here just yet. In the meantime, have a look at the rest of the shop.">
+            <ButtonLink href="/shop">Browse all jewellery</ButtonLink>
+          </EmptyState>
+        </div>
+      )}
       <section className="bg-cream section" aria-labelledby="guide-heading">
         <div className="wrap">
           <h2 id="guide-heading" className="text-4xl sm:text-5xl">Choosing your {category.singular}</h2>
@@ -54,7 +64,7 @@ export default async function CategoryPage({ params }: Props) {
           {category.relatedArticles.flatMap((s) => getArticle(s) ?? []).map((a) => <li key={a.slug}><ArticleCard article={a} headingLevel="h3" /></li>)}
         </ul>
       </section>
-      <JsonLd data={itemListSchema(products, path)} />
+      {products.length > 0 && <JsonLd data={itemListSchema(products, path)} />}
     </>
   );
 }

@@ -34,6 +34,21 @@ export const categories: Category[] = [
     seo: { title: "Handmade Crystal Pendants & Necklaces", description: "Handmade pendants with moonstone, labradorite, amethyst, carnelian and apatite, set in brass, copper and silver. Each stone is one of a kind." },
   },
   {
+    slug: "chains",
+    name: "Chains",
+    singular: "chain",
+    heading: "Handmade Chains",
+    intro:
+      "A good chain works on its own and gives a favourite pendant somewhere to hang. Here is how to pick the right length and metal for the way you dress.",
+    image: img("teal-river-pendant", "Teal teardrop pendant on a brass chain", 3),
+    guide: [
+      { heading: "Finding your length", body: "A 45 cm chain rests at the collarbone and suits most necklines. A 50 cm chain sits a little lower and works well over kurtas and collared shirts. Drape a piece of string first to see which you prefer." },
+      { heading: "Matching a pendant", body: "Check that the loop on your pendant is wide enough for the chain to pass through. Keep the metals the same for a calm look, and choose a sturdier chain for a heavier stone." },
+    ],
+    relatedArticles: ["how-to-layer-handmade-jewellery", "caring-for-brass-copper-and-silver"],
+    seo: { title: "Handmade Chains for Pendants & Layering", description: "Handmade chains from AHandstone, with simple advice on choosing a length, matching a metal to your pendant and layering more than one." },
+  },
+  {
     slug: "earrings",
     name: "Earrings",
     singular: "pair of earrings",
