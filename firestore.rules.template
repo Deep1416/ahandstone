@@ -1,0 +1,20 @@
+rules_version = '2';
+// Filled in by `npm run orders:rules` from .env.local.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() {
+      return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == '__OWNER_EMAIL__';
+    }
+    match /orders/{utr} {
+      // Only the website's server knows the key, so nobody can write a made-up order directly.
+      allow create: if utr.matches('^[0-9]{12}$')
+        && request.resource.data.status == 'checking'
+        && request.resource.data.key is string
+        && hashing.sha256(request.resource.data.key).toHexString().lower() == '__ORDER_KEY_HASH__';
+      allow read, delete: if owner();
+      allow update: if owner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['checking', 'paid', 'not-received'];
+    }
+  }
+}
