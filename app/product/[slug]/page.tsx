@@ -81,7 +81,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </div>
-      <Reviews productName={product.name} />
+      <Reviews slug={product.slug} name={product.name} />
       <section className="wrap section" aria-labelledby="related-heading">
         <h2 id="related-heading" className="mb-7 text-4xl">You may also like</h2>
         <ProductGrid products={getRelatedProducts(product).map(toCard)} />

@@ -1,3 +1,4 @@
+import { customerReviews } from "./reviews";
 import { analyticsEnabled } from "@/lib/analytics";
 import { ordersEnabled } from "@/lib/orders";
 import { firebaseEnabled } from "@/lib/firebase";
@@ -71,7 +72,7 @@ export const policies = {
     sections: [
       ordersEnabled
         ? { heading: "Orders and payment", body: ["You pay by UPI and send us the payment reference. Your order is accepted once we have checked that the full amount has arrived and emailed you to confirm.", "If a piece has already sold, or we cannot send it, we will refund you in full."] }
-        : { heading: "About this website", body: ["This is a demonstration store. Products, prices, stock levels and reviews are samples. No contract of sale is formed by using the demo checkout."] },
+        : { heading: "About this website", body: [`This is a demonstration store. Products, prices${customerReviews.length ? " and stock levels" : ", stock levels and reviews"} are samples. No contract of sale is formed by using the demo checkout.`] },
       { heading: "Handmade products", body: ["Each piece is made by hand with natural materials. Photographs are a close guide, not an exact match, and measurements may vary slightly."] },
       { heading: "Stone traditions", body: ["Any reference to the traditional meaning of a stone is cultural. We make no medical or healing claims."] },
       { heading: "Our content", body: ["The AHandstone name, sparrow illustration, photographs and text belong to the brand and may not be reused without permission."] },

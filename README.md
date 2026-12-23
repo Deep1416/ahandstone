@@ -59,5 +59,5 @@ Set `NEXT_PUBLIC_GA_ID` on the host and redeploy. Visitors are then asked first,
 2. Replace the placeholder contact details and social links in `data/site.ts`, then set `social.verified` to `true`.
 3. Replace demo products, prices and stock. They are published in Product structured data.
 4. Replace product images with photographs of the real pieces. The current ones are computer renders.
-5. Replace the sample reviews and testimonials, and have the draft policies reviewed.
+5. Add real reviews to `customerReviews` in `data/reviews.ts` (the samples then disappear), and have the draft policies reviewed.
 6. Set up Firebase login as above, then the UPI QR checkout.
