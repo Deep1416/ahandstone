@@ -40,6 +40,7 @@ export function DemoAccount() {
         </form>
       )}
       <AccountTiles />
+      <section aria-labelledby="orders-heading"><h2 id="orders-heading" className="text-3xl">Order history</h2><p className="mt-2">No orders yet. Your orders will show here once online ordering opens.</p></section>
     </div>
   );
 }

@@ -5,13 +5,23 @@ service cloud.firestore {
     function owner() {
       return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email == '__OWNER_EMAIL__';
     }
+    function validKey(key) {
+      return key is string && hashing.sha256(key).toHexString().lower() == '__ORDER_KEY_HASH__';
+    }
+    // Only the website's server knows the key, so nobody can write a made-up order directly. Nobody can read it back.
+    match /orderKeys/{utr} {
+      allow create: if utr.matches('^[0-9]{12}$') && validKey(request.resource.data.key);
+      allow delete: if owner();
+    }
     match /orders/{utr} {
-      // Only the website's server knows the key, so nobody can write a made-up order directly.
       allow create: if utr.matches('^[0-9]{12}$')
         && request.resource.data.status == 'checking'
-        && request.resource.data.key is string
-        && hashing.sha256(request.resource.data.key).toHexString().lower() == '__ORDER_KEY_HASH__';
-      allow read, delete: if owner();
+        && request.resource.data.uid is string
+        && !('key' in request.resource.data)
+        && validKey(getAfter(/databases/$(database)/documents/orderKeys/$(utr)).data.key);
+      // Customers see only orders they placed while signed in.
+      allow read: if owner() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow delete: if owner();
       allow update: if owner()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['checking', 'paid', 'not-received'];

@@ -21,6 +21,9 @@ export interface OrderDetails {
 }
 export interface OrderItem { slug: string; name: string; quantity: number; price: number }
 export type OrderStatus = "checking" | "paid" | "not-received";
+export const statusLabels: Record<OrderStatus, string> = { checking: "Payment being checked", paid: "Paid", "not-received": "Payment not found" };
+const when = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+export const orderWhen = (date: string) => when.format(new Date(date));
 
 /** What the customer agreed to pay. Signed by the server before the QR code is shown. */
 export interface Quote { number: string; items: OrderItem[]; shipping: number; total: number; at: number }

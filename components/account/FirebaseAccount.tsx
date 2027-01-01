@@ -3,11 +3,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { authMessage } from "@/lib/firebase";
+import { ordersEnabled } from "@/lib/orders";
 import { AccountTiles } from "./AccountTiles";
 import { AuthForm } from "./AuthForm";
+import { OrderHistory } from "./OrderHistory";
+import { Profile } from "./Profile";
 
 export function FirebaseAccount() {
-  const { state, resendVerification, signOut, deleteAccount, ...actions } = useAuth();
+  const { state, resendVerification, updateName, getToken, signOut, deleteAccount, ...actions } = useAuth();
   const [message, setMessage] = useState("");
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -37,11 +40,11 @@ export function FirebaseAccount() {
     );
   }
 
-  const { name, email, verified } = state.account;
+  const { name, verified } = state.account;
   return (
     <div className="max-w-3xl space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div><h2 className="text-4xl">Hello{name && `, ${name}`}</h2><p className="mt-1 break-all text-brown-deep">{email}</p></div>
+        <h2 className="min-w-0 break-words text-4xl">Hello{name && `, ${name}`}</h2>
         <Button variant="outline" disabled={busy} onClick={() => run(signOut, "You are signed out.")}>Sign out</Button>
       </div>
       {!verified && (
@@ -51,11 +54,13 @@ export function FirebaseAccount() {
         </div>
       )}
       {message && <p role="status" className="font-medium text-teal">{message}</p>}
+      <Profile account={state.account} onSave={updateName} />
+      <OrderHistory getToken={getToken} />
       <AccountTiles />
       <p className="text-[0.95rem] text-brown-deep">Your cart and wishlist are kept in this browser, not in your account.</p>
       <section aria-labelledby="delete-heading" className="border-t border-line pt-6">
         <h2 id="delete-heading" className="text-2xl">Delete account</h2>
-        <p className="mb-4 mt-1">This permanently removes your sign-in details and cannot be undone.</p>
+        <p className="mb-4 mt-1">This permanently removes your sign-in details and cannot be undone.{ordersEnabled && " Past orders stay in our records. Contact us if you want those deleted too."}</p>
         {confirming ? (
           <div className="flex flex-wrap gap-3">
             <Button disabled={busy} onClick={() => run(deleteAccount, "Your account has been deleted.")}>Yes, delete my account</Button>

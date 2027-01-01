@@ -2,6 +2,7 @@ import { cleanUtr, detailRules, isUtr, ordersEnabled, type Order, type OrderDeta
 import { sendOrderReceived } from "@/lib/server/email";
 import { listOrders, saveOrder, StoreError } from "@/lib/server/firestore";
 import { createQuote, readQuote } from "@/lib/server/quote";
+import { userId } from "@/lib/server/user";
 import { bearer, fail, sameOrigin, tooMany } from "@/lib/server/request";
 
 const RETRY = "We could not save your order just now. Your payment is not lost: wait a moment and try again, or contact us with your UPI reference.";
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
   const { number, items, shipping, total } = quote;
   const order: Order = { number, items, shipping, total, utr, details, status: "checking", createdAt: new Date().toISOString() };
   try {
-    await saveOrder(order, secret);
+    await saveOrder(order, await userId(bearer(request)), secret);
   } catch (e) {
     if (e instanceof StoreError && e.status === 409) {
       return fail("An order with this UPI reference has already been received. If it is yours, check your email. Otherwise, check the number and try again.", 409);

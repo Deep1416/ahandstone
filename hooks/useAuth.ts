@@ -59,6 +59,13 @@ export function useAuth() {
     if (!auth.currentUser.emailVerified) await sdk.sendEmailVerification(auth.currentUser);
   }, []);
 
+  const updateName = useCallback(async (name: string) => {
+    const { sdk, auth } = await loadAuth();
+    if (!auth.currentUser) return;
+    await sdk.updateProfile(auth.currentUser, { displayName: name });
+    setState(toState(auth.currentUser));
+  }, []);
+
   const signOut = useCallback(async () => {
     const { sdk, auth } = await loadAuth();
     await sdk.signOut(auth);
@@ -72,5 +79,5 @@ export function useAuth() {
     if (auth.currentUser) await sdk.deleteUser(auth.currentUser);
   }, []);
 
-  return { state, signUp, signIn, signInWithGoogle, resetPassword, resendVerification, signOut, getToken, deleteAccount };
+  return { state, signUp, signIn, signInWithGoogle, resetPassword, resendVerification, updateName, signOut, getToken, deleteAccount };
 }

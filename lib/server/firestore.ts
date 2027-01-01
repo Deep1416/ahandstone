@@ -2,8 +2,9 @@ import "server-only";
 import type { Order, OrderStatus } from "@/lib/orders";
 
 /**
- * Firestore over REST. There is no service account: new orders carry ORDER_SECRET, whose hash is in the security
- * rules, and owner actions use the owner's own sign-in token. Firestore's rules make every access decision.
+ * Firestore over REST. There is no service account: each new order is saved together with an `orderKeys` record
+ * holding ORDER_SECRET, whose hash is in the security rules. Nobody can read `orderKeys`, so the order itself never contains the
+ * secret and is safe to show to its customer. Reading uses the owner's or the customer's own sign-in token. Firestore's rules make every access decision.
  */
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
 const root = `projects/${process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID}/databases/(default)/documents`;
@@ -34,7 +35,7 @@ const decodeFields = (f: Record<string, Value> = {}): Record<string, unknown> =>
 
 function toOrder(doc: { name: string; fields: Record<string, Value> }): Order {
   const data = decodeFields(doc.fields);
-  delete data.key;
+  delete data.uid;
   return { ...data, utr: doc.name.split("/").pop() } as unknown as Order;
 }
 
@@ -57,16 +58,30 @@ async function call(url: string, method: string, body?: unknown, token?: string)
 }
 
 /** The payment reference is the document ID, so the same reference can never create two orders. */
-export const saveOrder = ({ utr, createdAt, ...order }: Order, key: string) =>
-  call(`${base}/orders?documentId=${utr}&key=${process.env.NEXT_PUBLIC_FIREBASE_API_KEY}`, "POST", {
-    fields: encodeFields({ ...order, createdAt: new Date(createdAt), key }),
+export const saveOrder = ({ utr, createdAt, ...order }: Order, uid: string, key: string) => {
+  const create = (collection: string, fields: object) => ({
+    update: { name: `${root}/${collection}/${utr}`, fields: encodeFields(fields) },
+    currentDocument: { exists: false },
   });
+  return call(`${base}:commit?key=${process.env.NEXT_PUBLIC_FIREBASE_API_KEY}`, "POST", {
+    writes: [create("orders", { ...order, createdAt: new Date(createdAt), uid }), create("orderKeys", { key })],
+  });
+};
 
 export async function listOrders(token: string): Promise<Order[]> {
   const rows = await call(`${base}:runQuery`, "POST", {
     structuredQuery: { from: [{ collectionId: "orders" }], orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }], limit: 200 },
   }, token);
   return rows.flatMap((r: { document?: Parameters<typeof toOrder>[0] }) => (r.document ? [toOrder(r.document)] : []));
+}
+
+/** Sorted here because sorting in the query would need an extra database index. */
+export async function listOrdersFor(uid: string, token: string): Promise<Order[]> {
+  const rows = await call(`${base}:runQuery`, "POST", {
+    structuredQuery: { from: [{ collectionId: "orders" }], where: { fieldFilter: { field: { fieldPath: "uid" }, op: "EQUAL", value: { stringValue: uid } } } },
+  }, token);
+  const orders: Order[] = rows.flatMap((r: { document?: Parameters<typeof toOrder>[0] }) => (r.document ? [toOrder(r.document)] : []));
+  return orders.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export const getOrder = async (utr: string, token: string) => toOrder(await call(`${base}/orders/${utr}`, "GET", undefined, token));

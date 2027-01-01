@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ProductGridSkeleton } from "@/components/products/ProductGrid";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -8,6 +9,7 @@ import { useCatalog } from "@/context/CatalogProvider";
 import { useCartDetails } from "@/hooks/useCartDetails";
 import { useHydrated } from "@/hooks/useHydrated";
 import { track } from "@/lib/analytics";
+import { loadAuth } from "@/lib/firebase";
 import { detailRules, type OrderDetails, type Quote } from "@/lib/orders";
 import { validateForm, type Errors } from "@/lib/validation";
 import { CheckoutFields } from "./CheckoutFields";
@@ -34,9 +36,20 @@ function storeDraft(draft: Draft | null) {
   }
 }
 
-async function post(body: object) {
+/** Links the order to the customer's account when they are signed in. Never holds up or blocks an order. */
+async function signInHeader(): Promise<Record<string, string>> {
+  const token = async () => {
+    const { auth } = await loadAuth();
+    await auth.authStateReady();
+    return (await auth.currentUser?.getIdToken()) ?? "";
+  };
+  const found = await Promise.race([token().catch(() => ""), new Promise<string>((done) => setTimeout(done, 6000, ""))]);
+  return found ? { Authorization: `Bearer ${found}` } : {};
+}
+
+async function post(body: object, headers: Record<string, string> = {}) {
   try {
-    const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
     return { ok: response.ok, data: await response.json() };
   } catch {
     return { ok: false, data: { message: "We could not reach the shop. Check your connection and try again." } };
@@ -107,7 +120,7 @@ function Checkout() {
 
   const submitPayment = async (utr: string) => {
     if (!draft) return "";
-    const result = await post({ details: draft.details, quote: draft.token, utr });
+    const result = await post({ details: draft.details, quote: draft.token, utr }, await signInHeader());
     if (!result.ok) return String(result.data.message);
     // Counted when the order is placed. The payment itself is checked by hand afterwards.
     if (draft.quote) track("purchase", draft.quote.items, { transaction_id: draft.quote.number, value: draft.quote.total, shipping: draft.quote.shipping });
@@ -130,7 +143,7 @@ function Checkout() {
   }
   return (
     <form onSubmit={submitDetails} noValidate className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-      <div className="space-y-9"><CheckoutFields errors={errors} values={draft?.details} /></div>
+      <div className="space-y-9"><p>Want this order in your order history? <Link href="/account" className="link">Sign in</Link> before you pay. You can also order without an account.</p><CheckoutFields errors={errors} values={draft?.details} /></div>
       <OrderSummary {...cart} items={cart.items.map(({ product, quantity, lineTotal }) => ({ slug: product.slug, name: product.name, image: product.image.src, quantity, lineTotal }))}>
         {problem && <p role="alert" className="mt-4 font-medium text-[#8a2318]">{problem}</p>}
         <Button type="submit" disabled={busy} className="mt-6 w-full">{busy ? "Please wait" : "Continue to payment"}</Button>
