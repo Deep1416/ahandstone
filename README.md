@@ -34,6 +34,10 @@ npm run dev
 
 The four web values are public by design. Never put a service account key in this project.
 
+## Contact form
+
+Messages are emailed to `contact.email` in `data/site.ts`. The form switches on once `GMAIL_USER` and `GMAIL_APP_PASSWORD` are set in `.env.local` and on your host (then rebuild). Until then it points people to WhatsApp and email.
+
 ## UPI QR checkout
 
 Off until `NEXT_PUBLIC_UPI_ID` is set. Customers pay by QR and enter their UPI reference (UTR). The site cannot see payments: check each one in your bank or UPI app, then mark it as paid at `/admin/orders`.

@@ -10,6 +10,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { faqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
+import { emailEnabled } from "@/lib/server/email-enabled";
 
 export const metadata = pageMetadata({
   title: "Contact Us",
@@ -31,7 +32,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
       <PageHeader title="Say hello"><p>Ask about a stone, a size or something made just for you.</p></PageHeader>
       <div className="wrap grid gap-10 pb-16 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-        <ContactForm />
+        <ContactForm enabled={emailEnabled} />
         <div>
           <h2 className="text-3xl">Reach us directly</h2>
           <p className="mt-1 text-[0.95rem] text-brown-deep">Our hours are still to be confirmed.</p>

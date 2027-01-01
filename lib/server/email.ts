@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { shipping, site } from "@/data/site";
+import type { ContactMessage } from "@/lib/contact";
 import type { Order } from "@/lib/orders";
 import { formatPrice } from "@/lib/utils";
 
@@ -51,10 +52,18 @@ async function send(to: string | undefined, subject: string, body: { html: strin
     await transport.sendMail({ from: { name: site.name, address: user ?? "shop@localhost" }, to: { name: "", address: to }, replyTo, subject, ...body });
     return true;
   } catch (e) {
-    console.error("Order email failed:", (e as { code?: string }).code ?? "unknown error");
+    console.error("Email failed:", (e as { code?: string }).code ?? "unknown error");
     return false;
   }
 }
+
+/** Goes to the shop's public address. Replying in Gmail writes back to the customer. */
+export const sendContactMessage = (m: ContactMessage) =>
+  send(site.contact.email, `Website message from ${m.name}: ${m.topic}`, compose("New message from your website", [
+    { rows: [["Name", m.name], ["Email", m.email], ["About", m.topic]] },
+    ...m.message.split(/\n+/).filter((part) => part.trim()),
+    "To answer, just reply to this email.",
+  ]), m.email);
 
 /** Resolves to whether the customer's copy was accepted for delivery. */
 export async function sendOrderReceived(o: Order) {

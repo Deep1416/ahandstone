@@ -2,6 +2,7 @@ import { customerReviews } from "./reviews";
 import { analyticsEnabled } from "@/lib/analytics";
 import { ordersEnabled } from "@/lib/orders";
 import { firebaseEnabled } from "@/lib/firebase";
+import { emailEnabled } from "@/lib/server/email-enabled";
 import { returns, shipping } from "./site";
 
 export interface Policy {
@@ -52,13 +53,16 @@ export const policies = {
       ...(analyticsEnabled
         ? [{ heading: "Analytics cookies", body: ["If you accept, we use Google Analytics to see which pages and pieces are popular, how visitors find us, and what is added to the cart or ordered. It sets cookies whose names begin with _ga and sends Google details such as the page address, your searches here, your device type and your approximate location.", "We do not send Google your name, email address, phone number, delivery address or payment reference, and we do not use it for advertising.", "If you choose No thanks, Google Analytics is never loaded. You can change your mind at any time with Cookie choices at the bottom of every page."] }]
         : []),
+      ...(emailEnabled
+        ? [{ heading: "When you send us a message", body: ["The contact form sends your name, email address and message to our Gmail inbox, a Google service. We use them only to answer you. The website itself keeps no copy. To have your message deleted, contact us."] }]
+        : []),
       ...(ordersEnabled
         ? [
             { heading: "When you place an order", body: ["We collect your name, email address, mobile number, delivery address, any gift note, what you bought and your UPI reference number. We use them to check your payment, deliver your order and contact you about it.", "Orders are stored in Google Cloud Firestore and order emails are sent through Gmail, both Google services. We share your name, address and phone number with the courier who delivers your parcel.", "You pay in your own UPI app. This website never sees your UPI PIN or bank account details. Until you finish checking out, your details are also kept in your browser tab.", "To ask for a copy of your order details, or to have them deleted, contact us. We may need to keep some records for tax purposes."] },
-            { heading: "What we do not collect", body: [`${analyticsEnabled ? "We use no advertising trackers" : "We use no analytics or advertising trackers"}. Details typed into the contact and newsletter forms are checked in your browser and then discarded.`] },
+            { heading: "What we do not collect", body: [`${analyticsEnabled ? "We use no advertising trackers" : "We use no analytics or advertising trackers"}. Details typed into the ${emailEnabled ? "newsletter form" : "contact and newsletter forms"} are checked in your browser and then discarded.`] },
           ]
         : [
-            { heading: "What we do not collect", body: [`This demo store has no order database${analyticsEnabled ? " or advertising trackers" : ", analytics or advertising trackers"}. Details typed into the contact, newsletter and checkout forms are checked in your browser and then discarded.`] },
+            { heading: "What we do not collect", body: [`This demo store has no order database${analyticsEnabled ? " or advertising trackers" : ", analytics or advertising trackers"}. Details typed into the ${emailEnabled ? "newsletter" : "contact, newsletter"} and checkout forms are checked in your browser and then discarded.`] },
             { heading: "When the store goes live", body: ["Taking real orders will mean collecting names, addresses and contact details, and sharing them with payment and delivery partners. This policy must be updated to describe that before launch."] },
           ]),
       { heading: "Links to other sites", body: ["Our social media links lead to services with their own privacy policies."] },

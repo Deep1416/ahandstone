@@ -15,8 +15,8 @@ export function sameOrigin(request: Request) {
 const hits = new Map<string, number[]>();
 
 /** Light protection against repeat submissions. Counts are per server instance, so this slows abuse rather than stopping it. */
-export function tooMany(request: Request, limit = 20, windowMs = 10 * 60 * 1000) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
+export function tooMany(request: Request, limit = 20, windowMs = 10 * 60 * 1000, scope = "orders") {
+  const ip = `${scope}:${request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local"}`;
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
   recent.push(now);
