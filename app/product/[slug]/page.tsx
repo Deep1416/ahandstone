@@ -42,7 +42,6 @@ export default async function ProductPage({ params }: Props) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
   const category = getCategory(product.category)!;
-  const isRakhi = product.category === "rakhis";
 
   return (
     <>
@@ -68,13 +67,13 @@ export default async function ProductPage({ params }: Props) {
             </Panel>
             <Panel title="Shipping and returns">
               <p>Packed in {shipping.dispatchDays} working days, then {shipping.deliveryDays} working days to reach you. Shipping is {formatPrice(shipping.flatRate)}, or free above {formatPrice(shipping.freeAbove)}.</p>
-              <p>{isRakhi ? "Rakhis cannot be returned unless they arrive damaged." : `Return unworn pieces within ${returns.windowDays} days of delivery.`} Read the <Link href="/shipping-policy" className="link">shipping</Link> and <Link href="/return-policy" className="link">return</Link> policies.</p>
+              <p>Return unworn pieces within {returns.windowDays} days of delivery. Read the <Link href="/shipping-policy" className="link">shipping</Link> and <Link href="/return-policy" className="link">return</Link> policies.</p>
             </Panel>
             <Panel title="Care instructions">
               <ul className="list-disc space-y-1 pl-5 marker:text-teal">
                 <li>Keep it away from water, perfume and sunscreen.</li>
                 <li>Wipe with a soft dry cloth after wearing.</li>
-                <li>{isRakhi ? "Do not soak the thread. Re-tie or trim it as it softens." : "Store it on its own, in a pouch or lined box."}</li>
+                <li>Store it on its own, in a pouch or lined box.</li>
               </ul>
               <p><Link href="/journal/caring-for-brass-copper-and-silver" className="link">Read the full care guide</Link></p>
             </Panel>

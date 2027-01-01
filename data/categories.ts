@@ -34,19 +34,19 @@ export const categories: Category[] = [
     seo: { title: "Handmade Crystal Pendants & Necklaces", description: "Handmade pendants with moonstone, labradorite, amethyst, carnelian and apatite, set in brass, copper and silver. Each stone is one of a kind." },
   },
   {
-    slug: "chains",
-    name: "Chains",
-    singular: "chain",
-    heading: "Handmade Chains",
+    slug: "specs-chains",
+    name: "Specs Chains",
+    singular: "specs chain",
+    heading: "Handmade Specs Chains",
     intro:
-      "A good chain works on its own and gives a favourite pendant somewhere to hang. Here is how to pick the right length and metal for the way you dress.",
-    image: img("teal-river-pendant", "Teal teardrop pendant on a brass chain", 3),
+      "A specs chain holds your glasses around your neck when you take them off, so they are always within reach. Here is what to look for when choosing one.",
+    image: { src: "/images/scenes/craft.webp", alt: "Coils of copper and brass wire beside a finished fluorite ring and loose natural stones" },
     guide: [
-      { heading: "Finding your length", body: "A 45 cm chain rests at the collarbone and suits most necklines. A 50 cm chain sits a little lower and works well over kurtas and collared shirts. Drape a piece of string first to see which you prefer." },
-      { heading: "Matching a pendant", body: "Check that the loop on your pendant is wide enough for the chain to pass through. Keep the metals the same for a calm look, and choose a sturdier chain for a heavier stone." },
+      { heading: "Getting the length right", body: "Most specs chains measure 65 to 75 cm. Your glasses should hang at mid-chest: low enough to clear your collar, and high enough not to knock against a table." },
+      { heading: "Will it fit my glasses?", body: "Specs chains usually end in soft loops that slide over the arms of the frame and tighten. Check how wide the arms are first, as very thick frames need a larger loop." },
     ],
-    relatedArticles: ["how-to-layer-handmade-jewellery", "caring-for-brass-copper-and-silver"],
-    seo: { title: "Handmade Chains for Pendants & Layering", description: "Handmade chains from AHandstone, with simple advice on choosing a length, matching a metal to your pendant and layering more than one." },
+    relatedArticles: ["beginners-guide-to-natural-stones", "caring-for-brass-copper-and-silver"],
+    seo: { title: "Handmade Specs Chains for Glasses", description: "Handmade specs chains from AHandstone, with simple advice on choosing a length and making sure the loops fit your glasses or sunglasses." },
   },
   {
     slug: "earrings",
@@ -77,20 +77,5 @@ export const categories: Category[] = [
     ],
     relatedArticles: ["beginners-guide-to-natural-stones", "from-wire-to-ring-how-we-make-it"],
     seo: { title: "Handmade Rings with Natural Gemstones", description: "Adjustable handmade rings in twisted brass, copper and 925 silver with garnet, moonstone, citrine, lapis and fluorite. Artisan-made in India." },
-  },
-  {
-    slug: "rakhis",
-    name: "Rakhis",
-    singular: "rakhi",
-    heading: "Handmade Rakhis",
-    intro:
-      "Rakhis made to be kept, not put away after a day. Natural stone, sealed metal and hand-twisted cotton thread, designed to be worn long after Raksha Bandhan.",
-    image: img("neel-lapis-rakhi", "Lapis bead rakhi on orange thread"),
-    guide: [
-      { heading: "Choosing for your brother", body: "If he rarely wears jewellery, the three-bead lapis or single rudraksha rakhi is an easy first step. For someone who loves an occasion, go for the marigold or pearl flower." },
-      { heading: "Turning a rakhi into a bracelet", body: "After the festival, trim the thread and tie a sliding knot. The cord softens with wear and the stones will outlast it; you can always re-thread them." },
-    ],
-    relatedArticles: ["festive-jewellery-for-indian-celebrations", "from-wire-to-ring-how-we-make-it"],
-    seo: { title: "Handmade Rakhis with Natural Stones", description: "Handmade rakhis with lapis, carnelian, pearl and rudraksha on hand-twisted cotton thread. Made to be worn well beyond Raksha Bandhan." },
   },
 ];

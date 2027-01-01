@@ -2,8 +2,7 @@
 export const categories = [
   { name: "Bracelets", href: "/shop/bracelets", slug: "bracelets" },
   { name: "Pendants", href: "/shop/pendants", slug: "pendants" },
-  { name: "Chains", href: "/shop/chains", slug: "chains" },
+  { name: "Specs Chains", href: "/shop/specs-chains", slug: "specs-chains" },
   { name: "Earrings", href: "/shop/earrings", slug: "earrings" },
   { name: "Rings", href: "/shop/rings", slug: "rings" },
-  { name: "Rakhis", href: "/shop/rakhis", slug: "rakhis" },
 ] as const;

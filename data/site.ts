@@ -12,7 +12,7 @@ export const site = {
   url: envUrl.replace(/\/$/, ""),
   locale: "en_IN",
   description:
-    "Handmade jewellery from India, wire-wrapped and beaded by hand with natural stones and crystals. Bracelets, pendants, earrings, rings and rakhis by AHandstone.",
+    "Handmade jewellery from India, wire-wrapped and beaded by hand with natural stones and crystals. Bracelets, pendants, earrings and rings by AHandstone.",
   // PLACEHOLDERS: replace before launch.
   contact: {
     email: "hello@ahandstone.example",
@@ -43,7 +43,7 @@ export const returns = { windowDays: 7 } as const;
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
-  { label: "Chains", href: "/shop/chains" },
+  { label: "Specs Chains", href: "/shop/specs-chains" },
   { label: "About", href: "/about" },
   { label: "Journal", href: "/journal" },
   { label: "Contact", href: "/contact" },

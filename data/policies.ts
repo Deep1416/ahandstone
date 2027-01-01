@@ -23,7 +23,7 @@ export const policies = {
     sections: [
       { heading: "Where we ship", body: ["We currently ship to addresses within India. For international requests, please write to us before ordering."] },
       { heading: "Cost", body: [`Shipping is a flat ${inr(shipping.flatRate)} per order. Orders of ${inr(shipping.freeAbove)} or more ship free.`] },
-      { heading: "Timing", body: [`Orders are packed within ${shipping.dispatchDays} working days. Delivery usually takes a further ${shipping.deliveryDays} working days, and may be longer for remote pin codes or during festivals.`, "For Raksha Bandhan, please order at least two weeks ahead."] },
+      { heading: "Timing", body: [`Orders are packed within ${shipping.dispatchDays} working days. Delivery usually takes a further ${shipping.deliveryDays} working days, and may be longer for remote pin codes or during festivals.`] },
       { heading: "Lost or delayed parcels", body: ["If tracking has not moved for five working days, contact us and we will follow up with the courier for you."] },
     ],
   },
@@ -33,7 +33,7 @@ export const policies = {
     intro: "If something is not right, we want to put it right.",
     seoDescription: `Return unworn AHandstone jewellery within ${returns.windowDays} days of delivery. See which pieces qualify, how refunds work and what to do about damage.`,
     sections: [
-      { heading: "Returns", body: [`You can return unworn pieces within ${returns.windowDays} days of delivery, in their original packaging.`, "Rakhis, custom orders and earrings with a broken hygiene seal cannot be returned unless they arrive damaged."] },
+      { heading: "Returns", body: [`You can return unworn pieces within ${returns.windowDays} days of delivery, in their original packaging.`, "Custom orders and earrings with a broken hygiene seal cannot be returned unless they arrive damaged."] },
       { heading: "Damaged pieces", body: ["Send a photograph within 48 hours of delivery. We will offer a repair, replacement or full refund, and cover the return postage."] },
       { heading: "Natural variation", body: ["Differences in colour, veining and shape are part of natural stone and handwork. They are not treated as defects, but unworn pieces can still be returned within the window above."] },
       { heading: "Refunds", body: ["Once a return reaches us and is checked, refunds go back to the original payment method within 7 working days. Original shipping charges are not refunded unless the piece was damaged."] },

@@ -27,7 +27,7 @@ export const customerReviews: CustomerReview[] = [
  */
 export const testimonials: CustomerReview[] = [
   { name: "Ananya (sample)", place: "Pune", rating: 5, product: "first-light-fluorite-ring", text: "The stone is even prettier in daylight. You can tell someone took their time with it." },
-  { name: "Rohan (sample)", place: "Delhi", rating: 5, product: "neel-lapis-rakhi", text: "My sister tied this on me in August and I still have it on my wrist." },
+  { name: "Rohan (sample)", place: "Delhi", rating: 5, product: "ember-garnet-ring", text: "I bought this for my sister and she has hardly taken it off since." },
   { name: "Meera (sample)", place: "Jaipur", rating: 5, product: "noor-pearl-jhumkas", text: "Light, balanced, and the pearls make the sweetest little sound when I turn my head." },
   { name: "Kavya (sample)", place: "Bengaluru", rating: 4, product: "teal-river-pendant", text: "The colour is a touch deeper than on my screen, and I like it more for that." },
   { name: "Farah (sample)", place: "Lucknow", rating: 5, product: "meadow-aventurine-bracelet", text: "I wear it to work most days. It is comfortable and goes with all my cotton kurtas." },

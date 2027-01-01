@@ -33,7 +33,7 @@ export default function AboutPage() {
       <div className="wrap grid items-center gap-8 pb-14 pt-4 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pb-24">
         <div>
           <h1 className="text-[2.7rem] sm:text-6xl">Small things, made with care</h1>
-          <p className="mt-5 text-lg">AHandstone is a handmade jewellery brand from India. We make bracelets, pendants, earrings, rings and rakhis from natural stones and simple metals, for people who like to know that a real pair of hands was involved.</p>
+          <p className="mt-5 text-lg">AHandstone is a handmade jewellery brand from India. We make bracelets, pendants, earrings and rings from natural stones and simple metals, for people who like to know that a real pair of hands was involved.</p>
           <p className="mt-4 text-lg">We believe jewellery should live with you: on the bus, at your desk, at your cousin’s wedding. Not in a locker.</p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-card shadow-card">

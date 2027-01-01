@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/shop/chains", destination: "/shop/specs-chains", permanent: false },
+      { source: "/shop/rakhis", destination: "/shop", permanent: false },
+      { source: "/product/:slug(.*-rakhi)", destination: "/shop", permanent: false },
       { source: "/shop/all", destination: "/shop", permanent: true },
       { source: "/category/:slug", destination: "/shop/:slug", permanent: true },
       { source: "/products", destination: "/shop", permanent: true },

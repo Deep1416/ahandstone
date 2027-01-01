@@ -8,7 +8,7 @@ import { pickProducts } from "@/lib/catalog";
 
 const picks: [slug: string, shot: number][] = [
   ["banyan-turquoise-cuff", 1], ["forest-labradorite-pendant", 2], ["noor-pearl-jhumkas", 2],
-  ["genda-carnelian-rakhi", 1], ["ember-garnet-ring", 1], ["monsoon-lapis-bracelet", 1],
+  ["violet-hour-amethyst-earrings", 1], ["ember-garnet-ring", 1], ["monsoon-lapis-bracelet", 1],
 ];
 
 export const InstagramGallery = () => (

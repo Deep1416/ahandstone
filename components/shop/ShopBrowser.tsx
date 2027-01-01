@@ -5,6 +5,7 @@ import { Suspense, useCallback, useMemo, useState } from "react";
 import { ProductGrid } from "@/components/products/ProductGrid";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { categories } from "@/data/nav-categories";
 import { useDialog } from "@/hooks/useDialog";
 import { activeFilterCount, applyFilters, defaultFilters, filtersFromParams, filtersToParams, sortOptions } from "@/lib/filters";
 import type { Filters, ProductCardData, SortKey } from "@/types";
@@ -62,7 +63,7 @@ function BrowserView({ products, hideCategories, filters, onChange }: Props & { 
     onChange(patch);
   };
   const chips = [
-    ...filters.categories.map((v) => ({ label: v[0].toUpperCase() + v.slice(1), clear: { categories: filters.categories.filter((x) => x !== v) } })),
+    ...filters.categories.map((v) => ({ label: categories.find((c) => c.slug === v)?.name ?? v, clear: { categories: filters.categories.filter((x) => x !== v) } })),
     ...filters.materials.map((v) => ({ label: v, clear: { materials: filters.materials.filter((x) => x !== v) } })),
     ...filters.stones.map((v) => ({ label: v, clear: { stones: filters.stones.filter((x) => x !== v) } })),
   ];

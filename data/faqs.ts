@@ -10,6 +10,6 @@ export const faqs: Faq[] = [
   { group: "Orders & shipping", question: "How much is shipping?", answer: `Shipping within India is a flat ₹${shipping.flatRate}, and free on orders of ₹${shipping.freeAbove.toLocaleString("en-IN")} or more.` },
   { group: "Orders & shipping", question: "Can I add a gift note?", answer: "Yes. Add your message in the gift note field at checkout and we will write it by hand on a card." },
   { group: "Care & returns", question: "How do I clean my jewellery?", answer: "Wipe it with a soft, dry cloth after wearing. Avoid soaking, ultrasonic cleaners and chemical dips, especially for pearls, turquoise, lapis and threaded pieces." },
-  { group: "Care & returns", question: "What is your return policy?", answer: `Unworn pieces can be returned within ${returns.windowDays} days of delivery in their original packaging. Rakhis and custom pieces cannot be returned unless they arrive damaged.` },
+  { group: "Care & returns", question: "What is your return policy?", answer: `Unworn pieces can be returned within ${returns.windowDays} days of delivery in their original packaging. Custom pieces cannot be returned unless they arrive damaged.` },
   { group: "Care & returns", question: "My piece arrived damaged. What should I do?", answer: "Send us a photograph within 48 hours of delivery along with your order details, and we will arrange a repair, replacement or refund." },
 ];

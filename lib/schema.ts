@@ -71,9 +71,8 @@ export const productSchema = (p: Product, categoryName: string) => ({
     hasMerchantReturnPolicy: {
       "@type": "MerchantReturnPolicy",
       applicableCountry: "IN",
-      ...(p.category === "rakhis"
-        ? { returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" }
-        : { returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: returns.windowDays }),
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: returns.windowDays,
     },
   },
 });
