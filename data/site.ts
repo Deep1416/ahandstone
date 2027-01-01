@@ -45,6 +45,5 @@ export const mainNav = [
   { label: "Shop", href: "/shop" },
   { label: "Specs Chains", href: "/shop/specs-chains" },
   { label: "About", href: "/about" },
-  { label: "Journal", href: "/journal" },
   { label: "Contact", href: "/contact" },
 ] as const;
