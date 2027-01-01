@@ -8,7 +8,7 @@ const benefits = [
 ];
 
 export const Benefits = () => (
-  <section aria-label="Why AHandstone" className="wrap py-9 sm:py-14">
+  <section aria-label="Why Anjanneya" className="wrap py-9 sm:py-14">
     <ul className="grid grid-cols-2 gap-y-7 lg:grid-cols-4 lg:divide-x lg:divide-teal/50">
       {benefits.map(({ Icon, lines }) => (
         <li key={lines[0]} className="flex items-center gap-3 sm:justify-center sm:gap-5">

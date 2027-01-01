@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { articles } from "@/data/articles";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Search", description: "Search handmade jewellery and journal articles at AHandstone.", path: "/search", noindex: true });
+export const metadata = pageMetadata({ title: "Search", description: "Search handmade jewellery and journal articles at Anjanneya.", path: "/search", noindex: true });
 
 const index = articles.map((a) => ({ slug: a.slug, title: a.title, text: `${a.title} ${a.topic} ${a.excerpt}`.toLowerCase() }));
 

@@ -18,6 +18,6 @@ export const useWishlist = create<WishlistState>()(
         return adding;
       },
     }),
-    { name: "ahandstone-wishlist", version: 1 },
+    { name: "anjanneya-wishlist", version: 1 },
   ),
 );

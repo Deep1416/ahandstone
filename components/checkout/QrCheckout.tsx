@@ -16,7 +16,7 @@ import { CheckoutFields } from "./CheckoutFields";
 import { OrderSummary } from "./OrderSummary";
 import { QrPayment } from "./QrPayment";
 
-const KEY = "ahandstone-checkout";
+const KEY = "anjanneya-checkout";
 /** Kept for this browser tab only, so switching to a UPI app or refreshing does not lose the order. */
 interface Draft { details: OrderDetails; quote?: Quote; token?: string }
 

@@ -6,16 +6,16 @@ const envUrl =
     : "http://localhost:3000");
 
 export const site = {
-  name: "AHandstone",
+  name: "Anjanneya",
   tagline: "Handcrafted with Heart.",
   announcement: "Handcrafted Jewellery – For Everyday Magic",
   url: envUrl.replace(/\/$/, ""),
   locale: "en_IN",
   description:
-    "Handmade jewellery from India, wire-wrapped and beaded by hand with natural stones and crystals. Bracelets, pendants, earrings and rings by AHandstone.",
+    "Handmade jewellery from India, wire-wrapped and beaded by hand with natural stones and crystals. Bracelets, pendants, earrings and rings by Anjanneya.",
   // PLACEHOLDERS: replace before launch.
   contact: {
-    email: "hello@ahandstone.example",
+    email: "hello@anjanneya.example",
     phone: "+91 00000 00000",
     address: "Studio address to be added, India",
     hours: "Monday to Saturday, 10 am to 6 pm IST",

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "FAQ: Orders, Stones & Jewellery Care",
-  description: "Answers about AHandstone orders, delivery times, natural stones, tarnish, sensitive ears, returns and caring for handmade jewellery.",
+  description: "Answers about Anjanneya orders, delivery times, natural stones, tarnish, sensitive ears, returns and caring for handmade jewellery.",
   path: "/faq",
 });
 

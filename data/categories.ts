@@ -46,7 +46,7 @@ export const categories: Category[] = [
       { heading: "Will it fit my glasses?", body: "Specs chains usually end in soft loops that slide over the arms of the frame and tighten. Check how wide the arms are first, as very thick frames need a larger loop." },
     ],
     relatedArticles: ["beginners-guide-to-natural-stones", "caring-for-brass-copper-and-silver"],
-    seo: { title: "Handmade Specs Chains for Glasses", description: "Handmade specs chains from AHandstone, with simple advice on choosing a length and making sure the loops fit your glasses or sunglasses." },
+    seo: { title: "Handmade Specs Chains for Glasses", description: "Handmade specs chains from Anjanneya, with simple advice on choosing a length and making sure the loops fit your glasses or sunglasses." },
   },
   {
     slug: "earrings",

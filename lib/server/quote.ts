@@ -26,7 +26,7 @@ export function createQuote(lines: unknown, secret: string): { quote: Quote; tok
   }
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   const cost = subtotal >= shipping.freeAbove ? 0 : shipping.flatRate;
-  const number = `AH-${Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("")}`;
+  const number = `AN-${Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("")}`;
   const quote: Quote = { number, items, shipping: cost, total: subtotal + cost, at: Date.now() };
   const body = Buffer.from(JSON.stringify(quote)).toString("base64url");
   return { quote, token: `${body}.${sign(body, secret).toString("base64url")}` };

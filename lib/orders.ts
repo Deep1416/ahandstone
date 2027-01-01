@@ -3,7 +3,7 @@ import { isEmail, isIndianPhone, isPinCode } from "@/lib/validation";
 
 export const upi = {
   id: (process.env.NEXT_PUBLIC_UPI_ID ?? "").trim(),
-  name: (process.env.NEXT_PUBLIC_UPI_NAME ?? "").trim() || "AHandstone",
+  name: (process.env.NEXT_PUBLIC_UPI_NAME ?? "").trim() || "Anjanneya",
 };
 
 /** Real QR orders. Without a UPI ID and Firebase keys the checkout stays a demo. */

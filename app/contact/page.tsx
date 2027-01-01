@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact Us",
-  description: "Questions about a piece, an order or a custom request? Get in touch with the AHandstone studio, or find quick answers in our FAQ.",
+  description: "Questions about a piece, an order or a custom request? Get in touch with the Anjanneya studio, or find quick answers in our FAQ.",
   path: "/contact",
 });
 

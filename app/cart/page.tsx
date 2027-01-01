@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Your Cart", description: "Review the handmade pieces in your AHandstone cart.", path: "/cart", noindex: true });
+export const metadata = pageMetadata({ title: "Your Cart", description: "Review the handmade pieces in your Anjanneya cart.", path: "/cart", noindex: true });
 
 export default function CartPage() {
   return (

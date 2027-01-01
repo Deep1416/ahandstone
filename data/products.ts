@@ -8,7 +8,7 @@ type Seed = Omit<Product, "id" | "images"> & { shots: [string, string, string] }
 
 const define = ({ shots, ...p }: Seed): Product => ({
   ...p,
-  id: `AH-${p.slug}`,
+  id: `AN-${p.slug}`,
   images: shots.map((alt, i) => ({ src: `/images/products/${p.slug}-${i + 1}.webp`, alt })),
 });
 
@@ -75,7 +75,7 @@ export const products: Product[] = [
     dimensions: [size("Inner circumference", "17.5 cm"), size("Bead size", "7 mm"), size("Weight", "24 g")],
     stock: 6, popularity: 88, addedAt: "2026-07-20", bestSeller: true,
     shots: ["Blue lapis lazuli bracelet with brass rollers on sandstone", "Close view of gold pyrite flecks in blue lapis beads", "Lapis lazuli bead bracelet on teal fabric from above"],
-    seo: { title: "Lapis Lazuli Bracelet with Brass, Handmade", description: "Natural lapis lazuli beads with golden pyrite flecks, spaced with brass rollers. A deep blue handmade bracelet from AHandstone." },
+    seo: { title: "Lapis Lazuli Bracelet with Brass, Handmade", description: "Natural lapis lazuli beads with golden pyrite flecks, spaced with brass rollers. A deep blue handmade bracelet from Anjanneya." },
   }),
   define({
     slug: "gulabi-rose-quartz-bracelet",
@@ -133,7 +133,7 @@ export const products: Product[] = [
     dimensions: [size("Pendant", "26 x 19 mm"), size("Chain", "45 cm with 5 cm extender"), size("Weight", "9 g")],
     stock: 4, popularity: 96, addedAt: "2026-05-11", bestSeller: true,
     shots: ["Teal apatite teardrop pendant on a brass chain over linen", "Close view of a faceted teal pear-cut stone with brass prongs", "Teal pendant necklace arranged on teal fabric"],
-    seo: { title: "Teal Apatite Teardrop Pendant, Handmade Brass", description: "A pear-cut teal apatite in a hand-shaped brass frame on a 45 cm chain. A natural stone pendant made one at a time by AHandstone." },
+    seo: { title: "Teal Apatite Teardrop Pendant, Handmade Brass", description: "A pear-cut teal apatite in a hand-shaped brass frame on a 45 cm chain. A natural stone pendant made one at a time by Anjanneya." },
   }),
   define({
     slug: "chandni-moonstone-pendant",
@@ -210,7 +210,7 @@ export const products: Product[] = [
     dimensions: [size("Pendant", "31 x 22 mm"), size("Chain", "50 cm"), size("Weight", "13 g")],
     stock: 2, popularity: 86, addedAt: "2026-11-25", isNew: true,
     shots: ["Labradorite teardrop pendant in silver on linen", "Close view of blue and gold flash in a labradorite stone", "Silver labradorite necklace on teal fabric"],
-    seo: { title: "Labradorite Silver Pendant with Blue Flash", description: "A pear-shaped labradorite chosen for its blue and gold flash, set in 925 silver. Artisan crystal jewellery by AHandstone." },
+    seo: { title: "Labradorite Silver Pendant with Blue Flash", description: "A pear-shaped labradorite chosen for its blue and gold flash, set in 925 silver. Artisan crystal jewellery by Anjanneya." },
   }),
   // ---------------------------------------------------------------- Earrings
   define({
@@ -327,7 +327,7 @@ export const products: Product[] = [
     dimensions: [size("Ring size", "Indian 12 to 16, adjustable"), size("Stone", "10 x 8 mm"), size("Weight", "5 g")],
     stock: 3, popularity: 99, addedAt: "2026-09-25", bestSeller: true,
     shots: ["Green fluorite ring in twisted copper wire on sandstone", "Close view of a sea-green fluorite crystal wrapped in copper", "Copper and fluorite ring on linen from above"],
-    seo: { title: "Green Fluorite Ring, Wire-Wrapped in Copper", description: "A sea-green fluorite crystal wrapped in twisted copper wire. An adjustable, one-of-one handmade ring by AHandstone." },
+    seo: { title: "Green Fluorite Ring, Wire-Wrapped in Copper", description: "A sea-green fluorite crystal wrapped in twisted copper wire. An adjustable, one-of-one handmade ring by Anjanneya." },
   }),
   define({
     slug: "ember-garnet-ring",

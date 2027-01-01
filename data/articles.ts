@@ -100,7 +100,7 @@ export const articles: Article[] = [
       h2("5. Binding and finishing"),
       p("The shoulders are bound with tight coils to hide the joins. Every cut end is filed and tucked, the ring is polished, then sealed so it stays bright for longer."),
       { type: "quote", text: "The small irregularities are not flaws. They are the record of a pair of hands at work." },
-      p("See more of the results in our [handmade rings](/shop/rings), or read [the story behind AHandstone](/about)."),
+      p("See more of the results in our [handmade rings](/shop/rings), or read [the story behind Anjanneya](/about)."),
     ],
     relatedProducts: ["first-light-fluorite-ring", "wildflower-amethyst-pendant", "violet-hour-amethyst-earrings", "neelam-lapis-trio-ring"],
     relatedCategory: "rings",

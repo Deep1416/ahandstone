@@ -1,4 +1,4 @@
-# AHandstone storefront
+# Anjanneya storefront
 
 Handmade jewellery storefront built with Next.js (App Router), React, TypeScript, Tailwind CSS, Zustand and Framer Motion. Contact, newsletter and reviews are demos and say so on screen. Checkout is a demo until UPI orders are set up. Accounts use Firebase Authentication once keys are set, and a demo page until then.
 

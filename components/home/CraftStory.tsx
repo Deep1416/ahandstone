@@ -17,7 +17,7 @@ export const CraftStory = () => (
       </div>
       <div>
         <h2 id="craft-heading" className="text-4xl text-cream sm:text-5xl">Made slowly, one piece at a time</h2>
-        <p className="mt-4 max-w-xl text-lg text-cream/90">The stone always comes first. We never cut it to suit a setting; we build the setting around it. That is why no two AHandstone pieces are the same.</p>
+        <p className="mt-4 max-w-xl text-lg text-cream/90">The stone always comes first. We never cut it to suit a setting; we build the setting around it. That is why no two Anjanneya pieces are the same.</p>
         <ol className="mt-7 divide-y divide-teal-light/30">
           {steps.map((s) => (
             <li key={s.title} className="grid gap-x-6 py-4 sm:grid-cols-[12rem_1fr]">

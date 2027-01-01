@@ -9,7 +9,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Journal: Jewellery Styling, Stones & Care",
-  description: "Styling guides, natural stone basics, jewellery care tips, festive ideas and studio stories from the AHandstone worktable.",
+  description: "Styling guides, natural stone basics, jewellery care tips, festive ideas and studio stories from the Anjanneya worktable.",
   path: "/journal",
 });
 

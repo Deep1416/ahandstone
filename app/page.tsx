@@ -14,7 +14,7 @@ import { getBestSellers, getNewArrivals } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "AHandstone | Handmade Jewellery in Natural Stone, India",
+  title: "Anjanneya | Handmade Jewellery in Natural Stone, India",
   absoluteTitle: true,
   description: "Handmade jewellery from India in natural stone, brass, copper and silver. Shop bracelets, pendants, earrings and rings, each made one at a time.",
   path: "/",

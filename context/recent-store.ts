@@ -13,6 +13,6 @@ export const useRecentlyViewed = create<RecentState>()(
       slugs: [],
       visit: (slug) => set((s) => ({ slugs: [slug, ...s.slugs.filter((x) => x !== slug)].slice(0, 8) })),
     }),
-    { name: "ahandstone-recent", version: 1 },
+    { name: "anjanneya-recent", version: 1 },
   ),
 );

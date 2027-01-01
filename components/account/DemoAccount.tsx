@@ -11,7 +11,7 @@ import { AccountTiles } from "./AccountTiles";
 
 /** Shown until Firebase keys are set. A display name kept on this device; not authentication. */
 const useProfile = create<{ name: string; setName: (name: string) => void }>()(
-  persist((set) => ({ name: "", setName: (name) => set({ name }) }), { name: "ahandstone-profile" }),
+  persist((set) => ({ name: "", setName: (name) => set({ name }) }), { name: "anjanneya-profile" }),
 );
 
 export function DemoAccount() {

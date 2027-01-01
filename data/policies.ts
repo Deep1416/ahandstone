@@ -19,7 +19,7 @@ export const policies = {
     title: "Shipping Policy",
     path: "/shipping-policy",
     intro: "How long your piece takes to reach you, and what it costs.",
-    seoDescription: `AHandstone shipping within India: flat ${inr(shipping.flatRate)}, free above ${inr(shipping.freeAbove)}, with dispatch and delivery times explained.`,
+    seoDescription: `Anjanneya shipping within India: flat ${inr(shipping.flatRate)}, free above ${inr(shipping.freeAbove)}, with dispatch and delivery times explained.`,
     sections: [
       { heading: "Where we ship", body: ["We currently ship to addresses within India. For international requests, please write to us before ordering."] },
       { heading: "Cost", body: [`Shipping is a flat ${inr(shipping.flatRate)} per order. Orders of ${inr(shipping.freeAbove)} or more ship free.`] },
@@ -31,7 +31,7 @@ export const policies = {
     title: "Return Policy",
     path: "/return-policy",
     intro: "If something is not right, we want to put it right.",
-    seoDescription: `Return unworn AHandstone jewellery within ${returns.windowDays} days of delivery. See which pieces qualify, how refunds work and what to do about damage.`,
+    seoDescription: `Return unworn Anjanneya jewellery within ${returns.windowDays} days of delivery. See which pieces qualify, how refunds work and what to do about damage.`,
     sections: [
       { heading: "Returns", body: [`You can return unworn pieces within ${returns.windowDays} days of delivery, in their original packaging.`, "Custom orders and earrings with a broken hygiene seal cannot be returned unless they arrive damaged."] },
       { heading: "Damaged pieces", body: ["Send a photograph within 48 hours of delivery. We will offer a repair, replacement or full refund, and cover the return postage."] },
@@ -43,7 +43,7 @@ export const policies = {
     title: "Privacy Policy",
     path: "/privacy-policy",
     intro: "What this website stores, and what it does not.",
-    seoDescription: "How the AHandstone website handles your information, including what is kept in your browser and what is and is not collected.",
+    seoDescription: "How the Anjanneya website handles your information, including what is kept in your browser and what is and is not collected.",
     sections: [
       { heading: "What is stored in your browser", body: ["Your cart, wishlist, recently viewed pieces and optional display name are saved in your browser’s local storage. They stay on your device. Clearing your browser data removes them."] },
       ...(firebaseEnabled
@@ -68,14 +68,14 @@ export const policies = {
     title: "Terms and Conditions",
     path: "/terms-and-conditions",
     intro: "The ground rules for using this website.",
-    seoDescription: "Terms for using the AHandstone website, covering orders, handmade variation, intellectual property and liability.",
+    seoDescription: "Terms for using the Anjanneya website, covering orders, handmade variation, intellectual property and liability.",
     sections: [
       ordersEnabled
         ? { heading: "Orders and payment", body: ["You pay by UPI and send us the payment reference. Your order is accepted once we have checked that the full amount has arrived and emailed you to confirm.", "If a piece has already sold, or we cannot send it, we will refund you in full."] }
         : { heading: "About this website", body: [`This is a demonstration store. Products, prices${customerReviews.length ? " and stock levels" : ", stock levels and reviews"} are samples. No contract of sale is formed by using the demo checkout.`] },
       { heading: "Handmade products", body: ["Each piece is made by hand with natural materials. Photographs are a close guide, not an exact match, and measurements may vary slightly."] },
       { heading: "Stone traditions", body: ["Any reference to the traditional meaning of a stone is cultural. We make no medical or healing claims."] },
-      { heading: "Our content", body: ["The AHandstone name, sparrow illustration, photographs and text belong to the brand and may not be reused without permission."] },
+      { heading: "Our content", body: ["The Anjanneya name, sparrow illustration, photographs and text belong to the brand and may not be reused without permission."] },
       { heading: "Changes", body: ["These terms may be updated from time to time. The version on this page is the current one."] },
     ],
   },

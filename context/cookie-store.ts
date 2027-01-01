@@ -9,5 +9,5 @@ interface CookieState {
 }
 
 export const useCookieChoice = create<CookieState>()(
-  persist((set) => ({ choice: null, choose: (choice) => set({ choice }) }), { name: "ahandstone-cookies", version: 1 }),
+  persist((set) => ({ choice: null, choose: (choice) => set({ choice }) }), { name: "anjanneya-cookies", version: 1 }),
 );

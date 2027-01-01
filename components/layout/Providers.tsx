@@ -12,8 +12,8 @@ export function Providers({ catalog, children }: { catalog: Record<string, Produ
   // Keep cart and wishlist in step when the shop is open in more than one tab.
   useEffect(() => {
     const sync = (e: StorageEvent) => {
-      if (e.key === "ahandstone-cart") void useCart.persist.rehydrate();
-      if (e.key === "ahandstone-wishlist") void useWishlist.persist.rehydrate();
+      if (e.key === "anjanneya-cart") void useCart.persist.rehydrate();
+      if (e.key === "anjanneya-wishlist") void useWishlist.persist.rehydrate();
     };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);

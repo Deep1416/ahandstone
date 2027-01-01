@@ -35,6 +35,6 @@ export const useCart = create<CartState>()(
       remove: (slug) => set((s) => ({ lines: s.lines.filter((l) => l.slug !== slug) })),
       clear: () => set({ lines: [] }),
     }),
-    { name: "ahandstone-cart", version: 1 },
+    { name: "anjanneya-cart", version: 1 },
   ),
 );

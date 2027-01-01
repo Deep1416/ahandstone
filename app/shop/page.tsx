@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Shop Handmade Jewellery Online in India",
-  description: "Browse all AHandstone jewellery. Filter handmade bracelets, pendants, earrings and rings by stone, metal and price.",
+  description: "Browse all Anjanneya jewellery. Filter handmade bracelets, pendants, earrings and rings by stone, metal and price.",
   path: "/shop",
 });
 
