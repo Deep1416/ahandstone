@@ -2,7 +2,8 @@ import { CookieSettings } from "@/components/analytics/CookieNotice";
 import { ordersEnabled } from "@/lib/orders";
 import Image from "next/image";
 import Link from "next/link";
-import { FacebookIcon, HeartFlourish, InstagramIcon, PinterestIcon } from "@/components/ui/icons";
+import { socials, whatsappLink } from "@/components/layout/socials";
+import { HeartFlourish, WhatsAppIcon } from "@/components/ui/icons";
 import { categories } from "@/data/nav-categories";
 import { site } from "@/data/site";
 
@@ -30,11 +31,7 @@ const columns = [
   },
 ];
 
-const socials = [
-  { label: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
-  { label: "Facebook", href: site.social.facebook, Icon: FacebookIcon },
-  { label: "Pinterest", href: site.social.pinterest, Icon: PinterestIcon },
-];
+const links = [...socials, { label: "WhatsApp", href: whatsappLink, Icon: WhatsAppIcon }];
 
 export const Footer = () => (
   <footer className="on-teal bg-teal text-cream">
@@ -50,7 +47,7 @@ export const Footer = () => (
         <p className="font-serif text-3xl font-semibold">{site.name}</p>
         <p className="mt-3 text-cream/90">Handmade jewellery from India, made one piece at a time with natural stones, honest metals and a fondness for sparrows.</p>
         <ul className="mt-5 flex gap-2">
-          {socials.map(({ label, href, Icon }) => (
+          {links.map(({ label, href, Icon }) => (
             <li key={label}>
               <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} className="grid size-11 place-items-center rounded-full border border-teal-light/50 transition-colors hover:bg-cream hover:text-teal">
                 <Icon />

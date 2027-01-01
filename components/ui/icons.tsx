@@ -20,6 +20,11 @@ export const FacebookIcon = ({ className }: P) => (
     <path d="M17 3h-2.5A4.5 4.5 0 0 0 10 7.5V10H7v4h3v7h4v-7h3l1-4h-4V7.5a.8.8 0 0 1 .8-.8H17z" />
   </svg>
 );
+export const WhatsAppIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" className={cx("size-5", className)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3.5 20.5 4.8 16A8.8 8.8 0 1 1 8 19.2z" /><path d="M9 8.2c-.9.9-.5 2.7 1.3 4.5s3.700 2.300 4.600 1.400l.5-.6-1.900-1.300-.9.700c-.8-.3-1.700-1.200-2-2l.7-.9-1.300-1.900z" />
+  </svg>
+);
 export const PinterestIcon = ({ className }: P) => (
   <svg viewBox="0 0 24 24" className={cx("size-5", className)} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
     <circle cx="12" cy="12" r="9" /><path d="M10 19.5 12.3 9.5M9 12.5c-1.3-3 .5-5.3 3.2-5.3 2.5 0 4 1.7 3.5 4.2-.5 2.7-2 4-3.5 3.8-.8-.1-1.3-.6-1.3-1.2" />

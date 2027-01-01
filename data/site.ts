@@ -13,20 +13,19 @@ export const site = {
   locale: "en_IN",
   description:
     "Handmade jewellery from India, wire-wrapped and beaded by hand with natural stones and crystals. Bracelets, pendants, earrings and rings by Anjanneya.",
-  // Email and phone are real. Address and hours are PLACEHOLDERS: replace before launch.
+  // The opening hours are a PLACEHOLDER: confirm before launch.
   contact: {
     email: "anjanneyaa@gmail.com",
     phone: "+91 83055 65571",
-    address: "Studio address to be added, India",
+    whatsapp: "+91 83055 65571",
+    address: "Gwalior, Madhya Pradesh, India",
     hours: "Monday to Saturday, 10 am to 6 pm IST",
   },
-  // PLACEHOLDERS: these open each network's home page. Replace with your profile URLs and set
-  // `verified` to true so they are also published in the Organization structured data.
+  // Full profile URLs. Leave one empty to hide it; filled ones also go in the Organization structured data.
   social: {
-    verified: false,
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    pinterest: "https://www.pinterest.com/",
+    instagram: "https://www.instagram.com/thegirlwithpliers",
+    facebook: "",
+    pinterest: "",
   },
 } as const;
 

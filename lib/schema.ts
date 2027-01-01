@@ -15,7 +15,7 @@ export const organizationSchema = () => ({
   url: site.url,
   logo: absoluteUrl("/images/brand/logo.png"),
   image: absoluteUrl("/images/brand/og.jpg"),
-  ...(site.social.verified ? { sameAs: [site.social.instagram, site.social.facebook, site.social.pinterest] } : {}),
+  sameAs: Object.values(site.social).filter(Boolean),
 });
 
 export const websiteSchema = () => ({

@@ -1,10 +1,12 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import type { ComponentType } from "react";
 import { ContactForm } from "@/components/layout/ContactForm";
+import { socials, whatsappLink } from "@/components/layout/socials";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FaqList } from "@/components/ui/FaqList";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { FacebookIcon, InstagramIcon, PinterestIcon } from "@/components/ui/icons";
+import { WhatsAppIcon } from "@/components/ui/icons";
 import { faqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -15,16 +17,12 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-const details: { Icon: typeof Mail; label: string; value: string; href?: string }[] = [
+const details: { Icon: ComponentType<{ className?: string }>; label: string; value: string; href?: string }[] = [
   { Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
   { Icon: Phone, label: "Phone", value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, "")}` },
+  { Icon: WhatsAppIcon, label: "WhatsApp", value: site.contact.whatsapp, href: whatsappLink },
   { Icon: MapPin, label: "Studio", value: site.contact.address },
   { Icon: Clock, label: "Hours", value: site.contact.hours },
-];
-const socials = [
-  { label: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
-  { label: "Facebook", href: site.social.facebook, Icon: FacebookIcon },
-  { label: "Pinterest", href: site.social.pinterest, Icon: PinterestIcon },
 ];
 
 export default function ContactPage() {
@@ -36,12 +34,12 @@ export default function ContactPage() {
         <ContactForm />
         <div>
           <h2 className="text-3xl">Reach us directly</h2>
-          <p className="mt-1 text-[0.95rem] text-brown-deep">Our studio address and hours are still to be confirmed.</p>
+          <p className="mt-1 text-[0.95rem] text-brown-deep">Our hours are still to be confirmed.</p>
           <dl className="mt-3 divide-y divide-line">
             {details.map(({ Icon, label, value, href }) => (
               <div key={label} className="py-4">
-                <dt className="flex items-center gap-4 font-medium"><Icon className="size-5 shrink-0 text-teal" aria-hidden="true" />{label}</dt>
-                <dd className="break-words pl-9">{href ? <a href={href} className="link inline-flex min-h-11 items-center">{value}</a> : value}</dd>
+                <dt className="flex items-center gap-4 font-medium"><span className="text-teal" aria-hidden="true"><Icon className="size-5 shrink-0" /></span>{label}</dt>
+                <dd className="break-words pl-9">{href ? <a href={href} {...(href.startsWith("https") && { target: "_blank", rel: "noopener noreferrer", "aria-label": `${label} ${value} (opens in a new tab)` })} className="link inline-flex min-h-11 items-center">{value}</a> : value}</dd>
               </div>
             ))}
           </dl>
