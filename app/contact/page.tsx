@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 const details: { Icon: typeof Mail; label: string; value: string; href?: string }[] = [
-  { Icon: Mail, label: "Email", value: site.contact.email },
+  { Icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
   { Icon: Phone, label: "Phone", value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, "")}` },
   { Icon: MapPin, label: "Studio", value: site.contact.address },
   { Icon: Clock, label: "Hours", value: site.contact.hours },
@@ -36,7 +36,7 @@ export default function ContactPage() {
         <ContactForm />
         <div>
           <h2 className="text-3xl">Reach us directly</h2>
-          <p className="mt-1 text-[0.95rem] text-brown-deep">Our email, studio address and hours are still to be confirmed.</p>
+          <p className="mt-1 text-[0.95rem] text-brown-deep">Our studio address and hours are still to be confirmed.</p>
           <dl className="mt-3 divide-y divide-line">
             {details.map(({ Icon, label, value, href }) => (
               <div key={label} className="py-4">

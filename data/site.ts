@@ -13,9 +13,9 @@ export const site = {
   locale: "en_IN",
   description:
     "Handmade jewellery from India, wire-wrapped and beaded by hand with natural stones and crystals. Bracelets, pendants, earrings and rings by Anjanneya.",
-  // The phone number is real. Email, address and hours are PLACEHOLDERS: replace before launch.
+  // Email and phone are real. Address and hours are PLACEHOLDERS: replace before launch.
   contact: {
-    email: "hello@anjanneya.example",
+    email: "anjanneyaa@gmail.com",
     phone: "+91 83055 65571",
     address: "Studio address to be added, India",
     hours: "Monday to Saturday, 10 am to 6 pm IST",
